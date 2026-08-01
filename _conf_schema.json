@@ -1,0 +1,44 @@
+{
+  "enabled": {
+    "description": "启用 QQ 连续戳一戳",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后自然语言工具和 /连戳 指令都只返回未执行回执。"
+  },
+  "default_times": {
+    "description": "未指定次数时的默认连戳次数",
+    "type": "int",
+    "default": 3,
+    "hint": "范围 1-10；自然语言工具未提供有效次数时使用。"
+  },
+  "user_max_times": {
+    "description": "普通用户单次最多连戳次数",
+    "type": "int",
+    "default": 10,
+    "hint": "硬上限 20；超过时拒绝整次操作，不会偷偷截断。"
+  },
+  "admin_max_times": {
+    "description": "AstrBot 管理员单次最多连戳次数",
+    "type": "int",
+    "default": 20,
+    "hint": "硬上限 20；管理员身份读取 AstrBot 全局 admins_id。"
+  },
+  "interval_ms": {
+    "description": "相邻两次戳一戳的间隔（毫秒）",
+    "type": "int",
+    "default": 450,
+    "hint": "安全范围 300-3000；始终串行调用，不并发轰炸。"
+  },
+  "target_cooldown_seconds": {
+    "description": "同一会话同一目标完成一次连戳后的冷却秒数",
+    "type": "int",
+    "default": 3,
+    "hint": "范围 0-60；远端结果不确定时也进入冷却，避免盲目重试。"
+  },
+  "blocked_target_ids": {
+    "description": "禁止被连戳的 QQ 号",
+    "type": "string",
+    "default": "",
+    "hint": "多个 QQ 号用英文逗号分隔；本插件独立维护，不读取其他插件的名单。"
+  }
+}

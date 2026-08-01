@@ -1,0 +1,14 @@
+name: astrbot_plugin_qq_multi_poke
+display_name: "QQ 连续戳一戳"
+desc: "独立 QQ 连戳插件：支持自然语言工具调用和 /连戳 备用指令，串行限速且失败即停。"
+version: "0.1.0"
+astrbot_version: ">=4.26.7,<4.27"
+author: yangmo
+repo: "https://github.com/zjj1280637679-ship-it/astrbot_plugin_qq_multi_poke"
+support_platforms:
+  - aiocqhttp
+tags:
+  - QQ
+  - 戳一戳
+  - LLM 工具
+social_link: "https://github.com/zjj1280637679-ship-it"
