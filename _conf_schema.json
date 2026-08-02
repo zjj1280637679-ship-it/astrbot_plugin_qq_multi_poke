@@ -1,44 +1,82 @@
 {
   "enabled": {
-    "description": "启用 QQ 连续戳一戳",
+    "description": "【总开关】启用机器人的戳一戳连点器",
     "type": "bool",
     "default": true,
-    "hint": "关闭后自然语言工具和 /连戳 指令都只返回未执行回执。"
+    "hint": "关闭后，自然语言工具、/连戳 和 /戳一戳 都只返回未执行回执，不会调用 QQ。"
   },
-  "default_times": {
-    "description": "未指定次数时的默认连戳次数",
-    "type": "int",
-    "default": 3,
-    "hint": "范围 1-10；自然语言工具未提供有效次数时使用。"
+  "permission_mode": {
+    "description": "【权限】谁可以发起连戳",
+    "type": "string",
+    "default": "all",
+    "options": [
+      "all",
+      "admins_only"
+    ],
+    "labels": [
+      "当前会话中的所有成员",
+      "仅 AstrBot 管理员"
+    ],
+    "hint": "管理员身份读取 AstrBot 全局 admins_id；本插件不会自行维护第二套管理员名单。"
   },
-  "user_max_times": {
-    "description": "普通用户单次最多连戳次数",
-    "type": "int",
-    "default": 10,
-    "hint": "硬上限 20；超过时拒绝整次操作，不会偷偷截断。"
+  "allow_group_chat": {
+    "description": "【会话】允许在群聊中使用",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后，群聊中的自然语言工具和中文命令都不会执行连戳。"
   },
-  "admin_max_times": {
-    "description": "AstrBot 管理员单次最多连戳次数",
+  "allow_private_chat": {
+    "description": "【会话】允许在私聊中使用",
+    "type": "bool",
+    "default": true,
+    "hint": "私聊中始终只能戳当前聊天对象，不能指定会话外 QQ 号。"
+  },
+  "allow_poke_other_members": {
+    "description": "【目标】允许普通成员戳群内其他人",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后，普通成员只能戳自己；AstrBot 管理员仍可戳当前群内可核验成员。"
+  },
+  "absolute_max_times": {
+    "description": "【次数】单次连戳真实上限",
     "type": "int",
     "default": 20,
-    "hint": "硬上限 20；管理员身份读取 AstrBot 全局 admins_id。"
+    "hint": "本实例任何人都不能超过的总硬顶，范围 1-20；用户上限和管理员上限即使填得更大，也会被压到这里。"
+  },
+  "default_times": {
+    "description": "【次数】未指定时的默认次数",
+    "type": "int",
+    "default": 3,
+    "hint": "只在用户没有说明次数时使用，范围 1-20；如果高于该用户的有效上限，会自动降到有效上限。"
+  },
+  "user_max_times": {
+    "description": "【次数】普通用户单次上限",
+    "type": "int",
+    "default": 10,
+    "hint": "范围 1-20，并受真实上限约束；显式请求超过上限时拒绝整次操作，不会偷偷截断。"
+  },
+  "admin_max_times": {
+    "description": "【次数】AstrBot 管理员单次上限",
+    "type": "int",
+    "default": 20,
+    "hint": "范围 1-20，并受真实上限约束；管理员身份读取 AstrBot 全局 admins_id。"
   },
   "interval_ms": {
-    "description": "相邻两次戳一戳的间隔（毫秒）",
+    "description": "【节奏】相邻两次戳一戳的间隔（毫秒）",
     "type": "int",
     "default": 450,
-    "hint": "安全范围 300-3000；始终串行调用，不并发轰炸。"
+    "hint": "安全范围 300-3000；每次都等待上一条完成，绝不并发轰炸。"
   },
   "target_cooldown_seconds": {
-    "description": "同一会话同一目标完成一次连戳后的冷却秒数",
+    "description": "【节奏】同会话同目标的冷却时间（秒）",
     "type": "int",
     "default": 3,
     "hint": "范围 0-60；远端结果不确定时也进入冷却，避免盲目重试。"
   },
   "blocked_target_ids": {
-    "description": "禁止被连戳的 QQ 号",
+    "description": "【安全】禁止被连戳的 QQ 号",
     "type": "string",
     "default": "",
-    "hint": "多个 QQ 号用英文逗号分隔；本插件独立维护，不读取其他插件的名单。"
+    "hint": "多个 QQ 号用英文逗号分隔；名单仅属于本插件，不读取或修改其他插件的数据。"
   }
 }
