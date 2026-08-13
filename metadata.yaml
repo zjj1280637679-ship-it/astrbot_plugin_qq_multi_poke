@@ -4,7 +4,7 @@ desc: "让你的 AI 获得强大的戳一戳连续点击能力，用于建立有
 short_desc: "让你的 AI 依据上下文连续戳一戳，建立有趣的多元互动"
 version: "0.3.3"
 astrbot_version: ">=4.26.7,<4.27"
-author: "羊魔大人"
+author: "羊膜大人"
 repo: "https://github.com/zjj1280637679-ship-it/astrbot_plugin_qq_multi_poke"
 support_platforms:
   - aiocqhttp
