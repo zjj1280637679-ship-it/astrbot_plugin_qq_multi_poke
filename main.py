@@ -11,7 +11,7 @@ from astrbot.core.star.filter.command import GreedyStr
 
 
 PLUGIN_NAME = "astrbot_plugin_qq_multi_poke"
-VERSION = "0.3.3"
+VERSION = "0.3.4"
 TOOL_NAME = "qq_multi_poke"
 RECEIPT_SCHEMA = "qq_multi_poke_receipt_v1"
 MIN_INTERVAL_MS = 0

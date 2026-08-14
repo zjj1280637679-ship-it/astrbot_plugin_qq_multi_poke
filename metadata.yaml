@@ -2,8 +2,8 @@ name: astrbot_plugin_qq_multi_poke
 display_name: "机器人的戳一戳连点器"
 desc: "让你的 AI 获得强大的戳一戳连续点击能力，用于建立有趣的多元互动。模型只需提交目标 QQ 号与次数；插件顺序执行并以 OneBot 的真实结果为准，不另设次数或身份限制。"
 short_desc: "让你的 AI 依据上下文连续戳一戳，建立有趣的多元互动"
-version: "0.3.3"
-astrbot_version: ">=4.26.7,<4.27"
+version: "0.3.4"
+astrbot_version: ">=4.26.7"
 author: "羊膜大人"
 repo: "https://github.com/zjj1280637679-ship-it/astrbot_plugin_qq_multi_poke"
 support_platforms:
